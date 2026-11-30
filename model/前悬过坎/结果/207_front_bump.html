@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>207 前悬过坎 · 三组设置对照</title>
+<style>
+:root{color-scheme:light;--ink:#142d35;--muted:#4c666c;--line:#c8d6d8;--bg:#f2f5f3;--base:#006a65;--spring:#a0440e;--damper:#5a4b98;font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+main{max-width:1250px;margin:auto;padding:32px clamp(14px,4vw,52px) 48px}
+header{border-bottom:2px solid var(--ink);padding:0 0 22px;margin-bottom:18px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,54px);line-height:1.15;letter-spacing:-.045em}header p{margin-top:10px;color:var(--muted)}
+h2{font-size:19px;line-height:1.4}h3{font-size:16px}small,.small{font-size:13px;color:var(--muted)}
+button,input,select{font:inherit}button,select{cursor:pointer}button{background:#fff;color:var(--ink);border:1px solid #849b9e;border-radius:5px;padding:4px 12px}
+button:hover,button:focus-visible{background:#edf4f3;border-color:var(--base)}input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--base);outline-offset:2px}
+.panel,figure{background:#fff;border:1px solid var(--line);border-radius:9px;margin:0 0 16px;padding:17px 20px}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:13px 0 9px}
+label span{display:block;font-size:13px;font-weight:600;margin-bottom:4px}.unitinput{display:flex;align-items:center;gap:6px}
+.unitinput input{width:100%;min-width:0;border:1px solid #a7b9bb;border-radius:4px;padding:5px 7px;color:var(--ink);font-variant-numeric:tabular-nums}
+.unitinput i{font-size:12px;white-space:nowrap;color:var(--muted);font-style:normal}
+.settings{display:flex;gap:8px;align-items:center;margin:12px 0 0}
+.apply{background:var(--base);border-color:var(--base);color:white;font-weight:600}.apply:hover,.apply:focus-visible{background:#004d49;color:white}
+.assume{margin-top:12px}.assume summary{cursor:pointer;color:var(--muted);font-size:13px}.assume p{font-size:13px;color:var(--muted);margin-top:5px}
+.tablewrap{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:9px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #dce5e3}th{color:var(--muted);font-size:12px;font-weight:600;background:#f7f9f8}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:none}
+.mark{display:inline-block;width:22px;vertical-align:middle;margin-right:6px;border-top:3px solid var(--base)}
+.sw1{border-color:var(--spring);border-top-style:dashed}.sw2{border-color:var(--damper);border-top-style:dotted}
+.chartgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:13px 0 17px}
+figure{margin:0;padding:12px 14px 8px;min-width:0}figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+figcaption span{font-size:12px;color:var(--muted)}svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px}
+.trace{margin-top:20px}.note{color:var(--muted);font-size:13px;margin:6px 0 0}.switchlabel{font-size:13px;color:var(--muted)}select{border:1px solid #a7b9bb;background:white;border-radius:4px;padding:3px 5px;color:var(--ink)}
+.replay{display:grid;grid-template-columns:1.25fr 1fr;gap:12px 26px;align-items:center;margin:12px 0}.replay svg{max-height:170px}
+.replay table{font-size:13px}.readout{font-variant-numeric:tabular-nums}.scrub{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.scrub input{flex:1;min-width:100px;accent-color:var(--base)}.scrub output{min-width:62px;font-variant-numeric:tabular-nums}.scrub button{min-width:96px}
+.motionhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.timecursor{pointer-events:none}
+.warn{color:#80350c;font-size:13px}.foot{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.chartgrid{grid-template-columns:1fr}.panel{padding:14px}.tablewrap{margin-left:-4px;margin-right:-4px}}
+@media(max-width:450px){main{padding-top:18px}table{font-size:13px}td,th{padding:7px 6px}.unitinput{gap:4px}}
+@media(max-width:640px){.replay{grid-template-columns:1fr}.replay svg{max-height:140px}}
+</style>
+<main>
+  <header><h1>207 前悬过坎</h1><p>2010 款东风标致 207 两厢 · 单个前轮经过平滑凸起，比较轮心刚度与阻尼对冲击、轮荷和轮姿的影响。</p></header>
+  <section class="panel">
+    <h2>输入工况</h2>
+    <p class="note">以下为可修改的演示工况，MTR 实装的弹簧和阻尼仍待测量。</p>
+    <form id="form">
+      <div class="controls">
+        <label><span>凸起高度</span><div class="unitinput"><input id="height" type="number" min="0" max="50" step="any" required><i>mm</i></div></label>
+        <label><span>越过凸起用时</span><div class="unitinput"><input id="duration" type="number" min="0.02" max="0.5" step="any" required><i>s</i></div></label>
+        <label><span>基准轮心刚度</span><div class="unitinput"><input id="rate" type="number" min="5" max="120" step="any" required><i>N/mm</i></div></label>
+        <label><span>基准轮心阻尼</span><div class="unitinput"><input id="damping" type="number" min="100" max="6000" step="any" required><i>N·s/m</i></div></label>
+      </div>
+      <div class="settings"><button class="apply" type="submit">重新计算</button><button id="reset" type="button">恢复示例</button></div>
+    </form>
+    <p class="note">按项目左前静态运动比 0.955 估算，候选 5 kgf/mm 前簧约等于轮心刚度 44.7 N/mm，可直接填入基准栏对照。</p>
+    <details class="assume"><summary>模型参数与适用范围</summary><p id="assumptions"></p><p>路面为单个升余弦凸起，前后接平路。车身和车轮仅沿垂向运动。轮心等效弹簧与阻尼均为线性，轮胎只承受压力，允许短暂离地。没有缓冲块、制动转矩、俯仰或 ABS。示例参数用于比较趋势，MTR 实装特性待实测。</p></details>
+  </section>
+  <section class="panel">
+    <h2>三组结果</h2>
+    <div class="tablewrap"><table><thead><tr><th scope="col">设置</th><th scope="col">刚度<br>N/mm</th><th scope="col">阻尼<br>N·s/m</th><th scope="col">最大压缩<br>mm</th><th scope="col">最大回弹量<br>mm</th><th scope="col">车身加速度峰值<br>m/s²，绝对值</th><th scope="col">最低轮荷<br>占静载</th></tr></thead><tbody id="result"></tbody></table></div>
+    <p id="status" class="warn" role="status"></p>
+  </section>
+  <section class="panel">
+    <div class="headrow"><h2>逐帧看轮跳</h2><div class="motionhead"><label class="switchlabel">查看设置 <select id="exportRun"><option value="0">基准</option><option value="1">只加硬弹簧</option><option value="2">只加大阻尼</option></select></label><button id="export" type="button">导出本组轮跳 CSV</button></div></div>
+    <div class="replay">
+      <svg viewBox="0 0 450 154" role="img" aria-label="路面、轮心和车身相对初始高度的垂向位移示意">
+        <g stroke="#c8d6d8" stroke-width="1" stroke-dasharray="4 3"><path d="M14 72H130 M164 72H280 M314 72H430"/></g>
+        <g id="moveRoad" stroke="#006a65" stroke-linecap="round" fill="none"><path d="M29 72h18q4 0 7 -5q6 -10 12 0q3 5 7 5h42" stroke-width="4"/></g>
+        <g id="moveWheel"><circle cx="222" cy="72" r="21" fill="#24414a"/><circle cx="222" cy="72" r="13" fill="#e9eeee"/><circle cx="222" cy="72" r="4" fill="#24414a"/></g>
+        <g id="moveBody" fill="#658090"><rect x="336" y="64" width="76" height="11" rx="3"/><path d="m345 64 7-10h39l9 10z"/></g>
+        <g font-size="13" text-anchor="middle" fill="#405a60"><text x="72" y="120">路面输入</text><text x="222" y="120">轮心</text><text x="372" y="120">车身</text></g>
+        <g class="readout" font-size="14" font-weight="600" text-anchor="middle" fill="#142d35"><text id="roadValue" x="72" y="143"></text><text id="wheelValue" x="222" y="143"></text><text id="bodyValue" x="372" y="143"></text></g>
+      </svg>
+      <div><p id="travelValue" class="readout"></p>
+        <table aria-label="当前帧左右轮几何"><thead><tr><th>当前轮姿</th><th>外倾角</th><th>单轮前束</th></tr></thead><tbody><tr><td>左前</td><td id="lc"></td><td id="lt"></td></tr><tr><td>右前</td><td id="rc"></td><td id="rt"></td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="scrub"><button id="play" type="button">播放 · ¼ 倍速</button><input id="time" aria-label="回放时间" type="range" min="0" step="1" value="0"><output id="elapsed" for="time"></output></div>
+    <p class="note">虚线是三个物体各自的初始高度，位移用同一比例放大显示。左右前轮套用相同轮跳，轮姿按各侧几何表读取。导出的 CSV 为时间 (s) 与相对轮跳 (mm) 两列，无表头，压缩为正。</p>
+  </section>
+  <section class="trace">
+    <div class="headrow"><h2>过坎响应</h2><label class="switchlabel">轮姿曲线 <select id="side"><option value="left">左前轮</option><option value="right">右前轮</option></select></label></div>
+    <div class="legend"><span><b class="mark"></b>基准</span><span><b class="mark sw1"></b>只加硬弹簧</span><span><b class="mark sw2"></b>只加大阻尼</span></div>
+    <div id="charts" class="chartgrid"></div>
+    <p class="foot">轮跳是轮心相对车身的位移，正值为压缩。正前束表示轮胎前端向内，负外倾表示轮胎上端向内。外倾、前束取项目的直行锁齿条几何曲线，以静态姿态为起点，超出几何表范围的区段留空。轮荷是垂向力，判断制动抱死还需轮速和制动力等信息。</p>
+  </section>
+</main>
+<script>
+"use strict";
+const geometry = [{"travel":-25.0,"camber_left":-0.16377115,"toe_left":-0.35422027,"camber_right":0.01599072,"toe_right":-0.41492502},{"travel":-24.0,"camber_left":-0.1931463,"toe_left":-0.35661768,"camber_right":-0.01337533,"toe_right":-0.41729552},{"travel":-23.0,"camber_left":-0.22230368,"toe_left":-0.35892951,"camber_right":-0.04252358,"toe_right":-0.41958035},{"travel":-22.0,"camber_left":-0.25124218,"toe_left":-0.36115647,"camber_right":-0.0714529,"toe_right":-0.42178021},{"travel":-21.0,"camber_left":-0.27996066,"toe_left":-0.36329925,"camber_right":-0.10016218,"toe_right":-0.4238958},{"travel":-20.0,"camber_left":-0.30845797,"toe_left":-0.36535855,"camber_right":-0.12865027,"toe_right":-0.42592779},{"travel":-19.0,"camber_left":-0.33673296,"toe_left":-0.36733504,"camber_right":-0.15691598,"toe_right":-0.42787688},{"travel":-18.0,"camber_left":-0.36478441,"toe_left":-0.36922939,"camber_right":-0.18495813,"toe_right":-0.42974373},{"travel":-17.0,"camber_left":-0.39261114,"toe_left":-0.37104228,"camber_right":-0.21277552,"toe_right":-0.431529},{"travel":-16.0,"camber_left":-0.42021189,"toe_left":-0.37277434,"camber_right":-0.2403669,"toe_right":-0.43323335},{"travel":-15.0,"camber_left":-0.44758542,"toe_left":-0.37442623,"camber_right":-0.26773102,"toe_right":-0.43485741},{"travel":-14.0,"camber_left":-0.47473045,"toe_left":-0.37599859,"camber_right":-0.29486661,"toe_right":-0.43640184},{"travel":-13.0,"camber_left":-0.50164569,"toe_left":-0.37749205,"camber_right":-0.32177236,"toe_right":-0.43786726},{"travel":-12.0,"camber_left":-0.52832981,"toe_left":-0.37890724,"camber_right":-0.34844696,"toe_right":-0.43925429},{"travel":-11.0,"camber_left":-0.55478147,"toe_left":-0.38024476,"camber_right":-0.37488907,"toe_right":-0.44056354},{"travel":-10.0,"camber_left":-0.5809993,"toe_left":-0.38150523,"camber_right":-0.40109731,"toe_right":-0.44179563},{"travel":-9.0,"camber_left":-0.60698192,"toe_left":-0.38268924,"camber_right":-0.42707031,"toe_right":-0.44295115},{"travel":-8.0,"camber_left":-0.63272792,"toe_left":-0.38379739,"camber_right":-0.45280664,"toe_right":-0.44403068},{"travel":-7.0,"camber_left":-0.65823586,"toe_left":-0.38483026,"camber_right":-0.47830487,"toe_right":-0.44503482},{"travel":-6.0,"camber_left":-0.68350427,"toe_left":-0.38578844,"camber_right":-0.50356355,"toe_right":-0.44596414},{"travel":-5.0,"camber_left":-0.70853168,"toe_left":-0.38667247,"camber_right":-0.52858118,"toe_right":-0.4468192},{"travel":-4.0,"camber_left":-0.73331658,"toe_left":-0.38748293,"camber_right":-0.55335626,"toe_right":-0.44760057},{"travel":-3.0,"camber_left":-0.75785744,"toe_left":-0.38822038,"camber_right":-0.57788726,"toe_right":-0.44830879},{"travel":-2.0,"camber_left":-0.78215268,"toe_left":-0.38888534,"camber_right":-0.60217261,"toe_right":-0.44894441},{"travel":-1.0,"camber_left":-0.80620074,"toe_left":-0.38947837,"camber_right":-0.62621073,"toe_right":-0.44950796},{"travel":0.0,"camber_left":-0.82999999,"toe_left":-0.38999998,"camber_right":-0.65000001,"toe_right":-0.44999997},{"travel":1.0,"camber_left":-0.85354881,"toe_left":-0.39045071,"camber_right":-0.67353881,"toe_right":-0.45042096},{"travel":2.0,"camber_left":-0.87684552,"toe_left":-0.39083106,"camber_right":-0.69682547,"toe_right":-0.45077145},{"travel":3.0,"camber_left":-0.89988843,"toe_left":-0.39114154,"camber_right":-0.71985829,"toe_right":-0.45105193},{"travel":4.0,"camber_left":-0.92267583,"toe_left":-0.39138265,"camber_right":-0.74263555,"toe_right":-0.4512629},{"travel":5.0,"camber_left":-0.94520597,"toe_left":-0.39155487,"camber_right":-0.76515551,"toe_right":-0.45140486},{"travel":6.0,"camber_left":-0.96747707,"toe_left":-0.39165869,"camber_right":-0.78741639,"toe_right":-0.45147827},{"travel":7.0,"camber_left":-0.98948733,"toe_left":-0.39169459,"camber_right":-0.80941638,"toe_right":-0.45148361},{"travel":8.0,"camber_left":-1.01123491,"toe_left":-0.39166302,"camber_right":-0.83115366,"toe_right":-0.45142135},{"travel":9.0,"camber_left":-1.03271795,"toe_left":-0.39156445,"camber_right":-0.85262635,"toe_right":-0.45129195},{"travel":10.0,"camber_left":-1.05393455,"toe_left":-0.39139933,"camber_right":-0.87383256,"toe_right":-0.45109584},{"travel":11.0,"camber_left":-1.0748828,"toe_left":-0.39116809,"camber_right":-0.89477037,"toe_right":-0.45083347},{"travel":12.0,"camber_left":-1.09556073,"toe_left":-0.39087117,"camber_right":-0.91543782,"toe_right":-0.45050527},{"travel":13.0,"camber_left":-1.11596636,"toe_left":-0.39050899,"camber_right":-0.93583293,"toe_right":-0.45011166},{"travel":14.0,"camber_left":-1.13609766,"toe_left":-0.39008197,"camber_right":-0.95595366,"toe_right":-0.44965306},{"travel":15.0,"camber_left":-1.15595259,"toe_left":-0.38959053,"camber_right":-0.97579798,"toe_right":-0.44912988},{"travel":16.0,"camber_left":-1.17552906,"toe_left":-0.38903505,"camber_right":-0.99536379,"toe_right":-0.44854251},{"travel":17.0,"camber_left":-1.19482495,"toe_left":-0.38841593,"camber_right":-1.01464897,"toe_right":-0.44789133},{"travel":18.0,"camber_left":-1.21383811,"toe_left":-0.38773355,"camber_right":-1.03365138,"toe_right":-0.44717674},{"travel":19.0,"camber_left":-1.23256634,"toe_left":-0.38698829,"camber_right":-1.05236881,"toe_right":-0.44639911},{"travel":20.0,"camber_left":-1.25100743,"toe_left":-0.38618051,"camber_right":-1.07079906,"toe_right":-0.44555879},{"travel":21.0,"camber_left":-1.26915912,"toe_left":-0.38531057,"camber_right":-1.08893985,"toe_right":-0.44465614},{"travel":22.0,"camber_left":-1.28701911,"toe_left":-0.38437881,"camber_right":-1.1067889,"toe_right":-0.44369151},{"travel":23.0,"camber_left":-1.30458506,"toe_left":-0.38338557,"camber_right":-1.12434386,"toe_right":-0.44266523},{"travel":24.0,"camber_left":-1.32185462,"toe_left":-0.38233119,"camber_right":-1.14160237,"toe_right":-0.44157763},{"travel":25.0,"camber_left":-1.33882535,"toe_left":-0.38121597,"camber_right":-1.15856202,"toe_right":-0.44042902}];
+const defaults = {"sprung":250.0,"unsprung":35.0,"tire":200.0,"rate":30.0,"damping":1500.0,"height":10.0,"duration":0.1,"time_step":0.0002,"end_time":1.0};
+const fields = ["height","duration","rate","damping"];
+const names = ["基准","只加硬弹簧","只加大阻尼"];
+const colors = ["#006a65","#a0440e","#5a4b98"];
+const dashes = ["","8 4","2 4"];
+const id = name => document.getElementById(name);
+const fmt = (n, digits=2) => Number(n).toFixed(digits);
+let comparisons = [];
+
+function anglesAt(travel) {
+  const n=geometry.length;
+  if (travel < geometry[0].travel || travel > geometry[n-1].travel) return null;
+  let lo=0, hi=n-1;
+  while (hi-lo>1) {
+    const mid=Math.floor((lo+hi)/2);
+    if (geometry[mid].travel<=travel) lo=mid;
+    else hi=mid;
+  }
+  const a=geometry[lo], b=geometry[hi], fraction=(travel-a.travel)/(b.travel-a.travel);
+  const values={};
+  for (const key of ["camber_left","toe_left","camber_right","toe_right"]) values[key]=a[key]+fraction*(b[key]-a[key]);
+  return values;
+}
+
+function simulate(p) {
+  const {sprung,unsprung}=p, ks=p.rate*1000, kt=p.tire*1000, c=p.damping;
+  const gravity=9.81, staticLoad=(sprung+unsprung)*gravity;
+  const road = t => t>0 && t<p.duration ? p.height*0.0005*(1-Math.cos(2*Math.PI*t/p.duration)) : 0;
+  const rows=[], stat={compression:0,rebound:0,acceleration:0,minLoad:100,outside:false};
+  function rates(t,s) {
+    const [body,vBody,wheel,vWheel]=s;
+    const force=ks*(wheel-body)+c*(vWheel-vBody);
+    const normal=Math.max(0,staticLoad+kt*(road(t)-wheel));
+    return [vBody,force/sprung,vWheel,(normal-staticLoad-force)/unsprung];
+  }
+  const shift=(s,k,h)=>s.map((x,i)=>x+h*k[i]);
+  const steps=Math.ceil(p.end_time/p.time_step), dt=p.end_time/steps;
+  let s=[0,0,0,0];
+  for (let j=0;j<=steps;j++) {
+    const t=j*dt, first=rates(t,s), travel=(s[2]-s[0])*1000;
+    const normal=Math.max(0,staticLoad+kt*(road(t)-s[2]));
+    const load=100*normal/staticLoad, angles=anglesAt(travel);
+    const row={time:t,road:road(t)*1000,body:s[0]*1000,wheel:s[2]*1000,travel,accel:first[1],load,...angles};
+    rows.push(row);
+    stat.compression=Math.max(stat.compression,travel);
+    stat.rebound=Math.max(stat.rebound,-travel);
+    stat.acceleration=Math.max(stat.acceleration,Math.abs(first[1]));
+    stat.minLoad=Math.min(stat.minLoad,load);
+    if (!angles) stat.outside=true;
+    if (j===steps) break;
+    const second=rates(t+dt/2,shift(s,first,dt/2));
+    const third=rates(t+dt/2,shift(s,second,dt/2));
+    const fourth=rates(t+dt,shift(s,third,dt));
+    s=s.map((x,i)=>x+dt*(first[i]+2*second[i]+2*third[i]+fourth[i])/6);
+  }
+  return {p,rows,stat};
+}
+
+const NS="http://www.w3.org/2000/svg";
+function svgEl(parent,tag,attributes,content) {
+  const el=document.createElementNS(NS,tag);
+  for (const [key,value] of Object.entries(attributes)) el.setAttribute(key,value);
+  if (content!==undefined) el.textContent=content;
+  parent.append(el);
+  return el;
+}
+function niceInterval(raw) {
+  const factor=10**Math.floor(Math.log10(raw)), scaled=raw/factor;
+  return (scaled<=1?1:scaled<=2?2:scaled<=2.5?2.5:scaled<=5?5:10)*factor;
+}
+function tickLabel(value,step) {
+  const digits=Math.max(0,Math.min(6,Math.ceil(-Math.log10(step))+1));
+  return String(Number(value.toFixed(digits)));
+}
+function plot(key,title,unit,single=false) {
+  const runs=single?comparisons.slice(0,1):comparisons;
+  const card=document.createElement("figure"), cap=document.createElement("figcaption");
+  const head=document.createElement("h3"), label=document.createElement("span");
+  head.textContent=title;label.textContent=unit;cap.append(head,label);card.append(cap);id("charts").append(card);
+  const svg=svgEl(card,"svg",{viewBox:"0 0 500 212",role:"img","aria-label":title+"，横轴时间，纵轴"+unit});
+  const x0=60,x1=487,y0=13,y1=174, end=runs[0].p.end_time;
+  let min=Infinity,max=-Infinity;
+  for (const run of runs) for (const row of run.rows) if (Number.isFinite(row[key])) {
+    min=Math.min(min,row[key]); max=Math.max(max,row[key]);
+  }
+  if (!Number.isFinite(min)) return;
+  const angular=key.startsWith("camber")||key.startsWith("toe");
+  if (!angular && key!=="load") {min=Math.min(0,min);max=Math.max(0,max);}
+  if (max-min<1e-8) {const half=angular?0.015:key==="load"?5:1;min-=half;max+=half;}
+  const interval=niceInterval((max-min)/4.5);
+  min=Math.floor(min/interval)*interval;max=Math.ceil(max/interval)*interval;
+  const x=t=>x0+(x1-x0)*t/end, y=v=>y1-(v-min)/(max-min)*(y1-y0);
+  svgEl(svg,"rect",{x:x0,y:y0,width:x(runs[0].p.duration)-x0,height:y1-y0,fill:"#f2f5f0"});
+  const textStyle={"font-size":12,fill:"#506970"};
+  for (let i=0;i<=Math.round((max-min)/interval);i++) {
+    const v=min+i*interval, py=y(v);
+    svgEl(svg,"line",{x1:x0,x2:x1,y1:py,y2:py,stroke:"#dce4e4"});
+    svgEl(svg,"text",{x:x0-6,y:py+4,"text-anchor":"end",...textStyle},tickLabel(v,interval));
+  }
+  for (let i=0;i<=5;i++) {
+    const t=end*i/5;
+    svgEl(svg,"text",{x:x(t),y:y1+17,"text-anchor":"middle",...textStyle},tickLabel(t,end/5));
+  }
+  svgEl(svg,"text",{x:(x0+x1)/2,y:207,"text-anchor":"middle",...textStyle},"时间 (s)");
+  for (let r=0;r<runs.length;r++) {
+    const rows=runs[r].rows, step=Math.max(1,Math.floor(rows.length/1500));let path="",move=true;
+    for (let i=0;i<rows.length;i++) {
+      const row=rows[i];
+      if (!Number.isFinite(row[key])) {move=true;continue;}
+      if (!move && i%step!==0 && i!==rows.length-1 && (i+1>=rows.length||Number.isFinite(rows[i+1][key]))) continue;
+      path+=(move?"M":"L")+x(row.time).toFixed(2)+" "+y(row[key]).toFixed(2)+" ";
+      move=false;
+    }
+    svgEl(svg,"path",{d:path,stroke:colors[r],"stroke-width":2.2,fill:"none","stroke-dasharray":dashes[r],"stroke-linecap":"round"});
+  }
+  const cursor=svgEl(svg,"line",{x1:x0,x2:x0,y1:y0,y2:y1,stroke:"#31474c","stroke-dasharray":"3 3","stroke-opacity":0.65,"aria-hidden":"true"});
+  timeCursors.push(cursor);
+}
+const timeCursors=[];
+function updateCharts() {
+  timeCursors.length=0;
+  id("charts").replaceChildren();
+  const side=id("side").value, sideName=side==="left"?"左前":"右前";
+  plot("road","路面高度","mm",true);plot("travel","轮心相对车身的位移","mm");
+  plot("accel","车身垂向加速度","m/s²");plot("load","轮胎垂向载荷","% 静载");
+  plot("camber_"+side,sideName+"外倾角","°");plot("toe_"+side,sideName+"单轮前束","°");
+  updateFrame();
+}
+let playback=0, replayScale=1;
+function stopPlayback() {
+  if (playback) cancelAnimationFrame(playback);
+  playback=0;id("play").textContent="播放 · ¼ 倍速";
+}
+function updateFrame() {
+  const selected=Number(id("exportRun").value);
+  const rows=comparisons[selected].rows, frame=Math.min(rows.length-1,Math.max(0,Number(id("time").value)));
+  const row=rows[frame];
+  for (const [key,name] of [["road","Road"],["wheel","Wheel"],["body","Body"]]) {
+    id("move"+name).setAttribute("transform","translate(0,"+(-row[key]*replayScale).toFixed(3)+")");
+    id(key+"Value").textContent=fmt(row[key])+" mm";
+  }
+  id("elapsed").textContent=fmt(row.time,3)+" s";
+  id("travelValue").textContent="相对轮跳 "+fmt(row.travel)+" mm";
+  for (const [element,key] of [["lc","camber_left"],["lt","toe_left"],["rc","camber_right"],["rt","toe_right"]]) {
+    id(element).textContent=Number.isFinite(row[key])?fmt(row[key],3)+"°":"超范围";
+  }
+  const x=60+427*row.time/comparisons[selected].p.end_time;
+  for (const line of timeCursors) {line.setAttribute("x1",x);line.setAttribute("x2",x);}
+}
+function togglePlayback() {
+  if (playback) {stopPlayback();return;}
+  const run=comparisons[Number(id("exportRun").value)], total=run.rows.length-1;
+  let startFrame=Number(id("time").value);
+  if (startFrame>=total) startFrame=0;
+  const start=performance.now();
+  id("play").textContent="暂停";
+  function advance(now) {
+    const frame=Math.min(total,startFrame+Math.floor((now-start)*0.00025*total/run.p.end_time));
+    id("time").value=frame;updateFrame();
+    if (frame<total) playback=requestAnimationFrame(advance);else stopPlayback();
+  }
+  playback=requestAnimationFrame(advance);
+}
+function calculate() {
+  stopPlayback();
+  const p={...defaults};
+  for (const key of fields) p[key]=Number(id(key).value);
+  comparisons=[p,{...p,rate:p.rate*5/3},{...p,damping:p.damping*1.5}].map(simulate);
+  const count=comparisons[0].rows.length-1;
+  id("time").max=count;
+  id("time").value=Math.round(count*p.duration/(2*p.end_time));
+  let maxDisplacement=0;
+  for (const run of comparisons) for (const row of run.rows) maxDisplacement=Math.max(maxDisplacement,Math.abs(row.wheel),Math.abs(row.body),row.road);
+  replayScale=40/Math.max(maxDisplacement,10);
+  id("result").innerHTML=comparisons.map(({p,stat},i)=>"<tr><td><b class='mark sw"+i+"'></b>"+names[i]+"</td><td>"+fmt(p.rate,1)+"</td><td>"+fmt(p.damping,0)+"</td><td>"+fmt(stat.compression)+"</td><td>"+fmt(stat.rebound)+"</td><td>"+fmt(stat.acceleration)+"</td><td>"+fmt(stat.minLoad,1)+"%</td></tr>").join("");
+  const notes=[];
+  if (comparisons.some(run=>run.stat.outside)) notes.push("部分轮跳超出几何表范围，相应时段的外倾与前束留空。");
+  if (comparisons.some(run=>run.stat.minLoad<=0)) notes.push("轮胎在至少一组设置中短暂离地。");
+  id("status").textContent=notes.join(" ");
+  updateCharts();
+}
+function restore() {
+  for (const key of fields) id(key).value=defaults[key];
+  calculate();
+}
+function downloadMotion() {
+  const run=Number(id("exportRun").value);
+  const lines=comparisons[run].rows.map(row=>row.time.toFixed(7)+","+row.travel.toFixed(7));
+  const objectUrl=URL.createObjectURL(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");
+  link.href=objectUrl;link.download=["207_motion_base.csv","207_motion_stiffer.csv","207_motion_more_damping.csv"][run];
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+}
+id("assumptions").textContent="单角簧载质量 "+defaults.sprung+" kg，非簧载质量 "+defaults.unsprung+" kg，轮胎垂向刚度 "+defaults.tire+" N/mm。两组对照分别将基准轮心刚度乘以 5/3、阻尼乘以 1.5，其余量相同。浅色图带标明车轮正在经过凸起。";
+id("form").addEventListener("submit",e=>{e.preventDefault();calculate();});
+id("reset").addEventListener("click",restore);id("side").addEventListener("change",updateCharts);
+id("export").addEventListener("click",downloadMotion);
+id("exportRun").addEventListener("change",updateFrame);id("play").addEventListener("click",togglePlayback);
+id("time").addEventListener("input",()=>{stopPlayback();updateFrame();});
+restore();
+</script>
+</html>

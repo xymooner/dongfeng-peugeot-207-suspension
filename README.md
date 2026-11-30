@@ -4,11 +4,19 @@
 
 **v0.1 的实车测量条件为 MTR 绞牙避震、前 16 英寸和后 15 英寸轮圈，两侧前塔顶胶一边新、一边较旧。结果仅供参考。** 计算以这辆车的静态姿态为起点。MTR 的阻尼曲线、实装弹簧刚度和塔顶胶受力变形都没有进入轮跳求解。车型相同，车高、轮圈偏距或塔顶状态不同，得到的曲线也可能不同。
 
-[下载 v0.1 完整文件](https://github.com/xymooner/dongfeng-peugeot-207-suspension/archive/refs/tags/v0.1.zip) · [查看硬点和建模依据](model/模型与数据说明.txt) · [交流与补充实测](https://github.com/xymooner/dongfeng-peugeot-207-suspension/issues)
+[下载当前主分支（含源码和结果）](https://github.com/xymooner/dongfeng-peugeot-207-suspension/archive/refs/heads/main.zip) · [下载 v0.1 几何版本](https://github.com/xymooner/dongfeng-peugeot-207-suspension/archive/refs/tags/v0.1.zip) · [查看硬点和建模依据](model/模型与数据说明.txt) · [交流与补充实测](https://github.com/xymooner/dongfeng-peugeot-207-suspension/issues)
 
 ![前麦弗逊悬架、后纵臂与扭杆及四轮包络的几何总览](model/207底盘_三维总览.png)
 
 图中 V1.0 是第一版几何草模的标记，在本仓库中对应 v0.1。杆件直径用于辨认构件，模型以毫米为长度单位。
+
+## 前轮越过 10 mm 高的凸起，会压缩多少？
+
+这次给模型输入一段路面，让单个前角的弹簧、阻尼和轮胎共同决定轮跳，再用这辆 207 的几何曲线求每一刻的外倾和前束。默认用 0.10 s 越过凸起。基准工况在第 63 ms 达到最大压缩 **9.60 mm**，左前外倾从 **−0.83°** 变为 **−1.05°**。
+
+保持路面和弹簧相同，把轮心阻尼从 1500 提到 2250 N·s/m，最大压缩降到 8.38 mm，车身垂向加速度峰值却从 3.03 升到 3.68 m/s²。两组都用了示例质量、弹簧与阻尼参数。现装 MTR 的实际响应仍待测量。
+
+要自己试，下载交互页并用浏览器打开，就能离线改参数、逐帧看左右前轮姿态，并导出时间与轮跳。离线包里还附有全时序 CSV 和左前轮姿 DXF。[下载 v0.2 离线包（HTML、CSV、DXF）](https://github.com/xymooner/dongfeng-peugeot-207-suspension/raw/refs/heads/main/downloads/207_front_bump_offline.zip) · [单独获取交互页](model/前悬过坎/结果/207_front_bump.html) · [三组结果与复算方法](model/前悬过坎/README.md)
 
 ## 塔顶向内移 10 mm，会怎样？
 
@@ -48,7 +56,7 @@
 
 ## 在自己电脑上复算
 
-下载并解压 v0.1，在含有这份 README 的目录打开终端。下面的左前轮示例只用 Python 3.8 或更新版本的标准库，无需安装 SolidWorks。
+下载并解压仓库，在含有这份 README 的目录打开终端。下面的左前轮示例只用 Python 3.8 或更新版本的标准库，无需安装 SolidWorks。
 
 ```sh
 # 改为向内移动 5 mm，把结果写到新文件
@@ -64,6 +72,7 @@ python model/复算左前轮跳.py --inboard 5 --output camber-5mm.csv
 | 塔顶上支点升高或降低，左右轮外倾与前束如何变化？ | [下载离线交互图](https://github.com/xymooner/dongfeng-peugeot-207-suspension/releases/download/v0.1/207-strut-height-v0.1.html)，用浏览器打开后可分别选择左右高度。[查看专题代码与数据](model/塔顶高度与轮跳) |
 | 锁定齿条后，压缩和回弹会带来多少前束变化？ | [前束随轮跳](model/前束随轮跳) · [拉杆内球头高度扫描](model/内球头高度优化) |
 | 外轮压缩、内轮回弹时，车轮相对车身和路面的角度有何区别？ | [过弯异向轮跳](model/过弯异向轮跳)。每侧最多 25 mm，求解时齿条锁定 |
+| 前轮过一道坎，弹簧和阻尼分别怎样影响轮跳、冲击和轮姿？ | [前悬过坎](model/前悬过坎/README.md)提供可在浏览器里复算的交互页、SolidWorks 可导入的轮姿 DXF 和完整时序数据。 |
 
 进阶求解依赖 NumPy。重绘塔顶高度和内球头扫描的图表还需要 Pillow 及中文字体，例如微软雅黑或思源黑体。已生成的图、CSV 和离线 HTML 可以直接查看。
 
